@@ -1,0 +1,183 @@
+.icons-section {
+  position: fixed;
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  bottom: 0;
+  z-index: 99;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.icons-section > * {
+  pointer-events: auto;
+}
+
+.social-icons {
+  position: absolute;
+  left: -20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  padding: 10px;
+}
+
+.social-icons:hover {
+  transition: 0.3s;
+  color: var(--backgroundColor);
+}
+
+.social-icons a:hover {
+  color: var(--backgroundColor);
+}
+
+.social-icons span {
+  width: 50px;
+  height: 50px;
+  position: relative;
+  display: flex;
+}
+
+.social-icons a {
+  --siLeft: 50%;
+  --siTop: 50%;
+  position: absolute;
+  left: var(--siLeft, 50%);
+  top: var(--siTop, 50%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  font-size: 23px;
+  will-change: left, top;
+  transition: transform 0.3s ease-out;
+}
+
+.resume-button {
+  position: absolute;
+  z-index: 99;
+  display: flex;
+  gap: 5px;
+  bottom: 40px;
+  right: 0;
+  width: auto;
+  text-wrap: nowrap;
+  letter-spacing: 4px;
+  font-size: 15px;
+  line-height: 15px;
+  font-weight: 600;
+  color: #5e5e5e;
+  cursor: pointer;
+  transition: 0.5s;
+  transform-origin: left bottom;
+  transform: translateX(100%) rotateZ(-90deg);
+}
+
+.resume-button:hover {
+  color: #fff;
+}
+
+div.resume-button span {
+  color: #fff;
+  font-size: 17px;
+  margin-top: -1px;
+  display: flex;
+  align-items: center;
+}
+
+@media only screen and (max-width: 899px) {
+  .icons-section {
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    right: 0;
+    transform: none;
+    bottom: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+    background: linear-gradient(to top, rgba(11, 8, 12, 0.98) 40%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 100;
+  }
+
+  .social-icons {
+    position: static;
+    left: auto;
+    bottom: auto;
+    flex-direction: row;
+    gap: 2px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .social-icons span {
+    width: 40px;
+    height: 40px;
+  }
+
+  .social-icons a {
+    font-size: 18px;
+    position: static;
+    left: auto;
+    top: auto;
+    transform: none;
+  }
+
+  .resume-button {
+    position: static;
+    transform: none;
+    bottom: auto;
+    right: auto;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #fff;
+    background: rgba(194, 164, 255, 0.18);
+    border: 1px solid rgba(194, 164, 255, 0.4);
+    border-radius: 999px;
+    padding: 10px 14px;
+    flex-shrink: 0;
+    max-width: 45%;
+    box-sizing: border-box;
+  }
+
+  div.resume-button span {
+    font-size: 14px;
+  }
+}
+
+@media only screen and (min-width: 900px) {
+  .social-icons {
+    gap: 20px;
+  }
+
+  .social-icons a {
+    font-size: 28px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (min-width: 900px) {
+  .resume-button {
+    transform: none;
+    font-size: 20px;
+    line-height: 20px;
+  }
+
+  div.resume-button span {
+    font-size: 23px;
+  }
+}
+
+@media only screen and (min-width: 900px) {
+  .resume-button {
+    transform: none;
+    font-size: 20px;
+    line-height: 20px;
+  }
+
+  div.resume-button span {
+    font-size: 23px;
+  }
+}
