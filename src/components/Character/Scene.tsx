@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
@@ -18,8 +18,6 @@ const Scene = () => {
   const hoverDivRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef(new THREE.Scene());
   const { setLoading } = useLoading();
-
-  const [character, setChar] = useState<THREE.Object3D | null>(null);
 
   useEffect(() => {
     if (!canvasDiv.current) return;
@@ -74,7 +72,6 @@ const Scene = () => {
         hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
         mixer = animations.mixer;
         characterObj = gltf.scene;
-        setChar(characterObj);
         scene.add(characterObj);
         headBone = characterObj.getObjectByName("spine006") || null;
         screenLight = characterObj.getObjectByName("screenlight") || null;
