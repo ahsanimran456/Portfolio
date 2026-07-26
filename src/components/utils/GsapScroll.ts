@@ -1,16 +1,41 @@
 import * as THREE from "three";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+function killCharTriggers() {
+  ["char-landing", "char-about", "char-whatido", "career-line"].forEach((id) => {
+    ScrollTrigger.getById(id)?.kill();
+  });
+  gsap.set(".character-model", {
+    x: 0,
+    y: 0,
+    clearProps: "pointerEvents,transform",
+  });
+  gsap.set(".landing-container", { clearProps: "opacity,transform,y" });
+}
 
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
   camera: THREE.PerspectiveCamera
 ) {
+  killCharTriggers();
+
+  // Always start from the hero camera framing
+  camera.position.set(0, 13.1, 24.7);
+  if (character) {
+    character.rotation.set(0, 0, 0);
+  }
+
   let intensity: number = 0;
   setInterval(() => {
     intensity = Math.random();
   }, 200);
+
   const tl1 = gsap.timeline({
     scrollTrigger: {
+      id: "char-landing",
       trigger: ".landing-section",
       start: "top top",
       end: "bottom top",
@@ -20,6 +45,7 @@ export function setCharTimeline(
   });
   const tl2 = gsap.timeline({
     scrollTrigger: {
+      id: "char-about",
       trigger: ".about-section",
       start: "center 55%",
       end: "bottom top",
@@ -29,6 +55,7 @@ export function setCharTimeline(
   });
   const tl3 = gsap.timeline({
     scrollTrigger: {
+      id: "char-whatido",
       trigger: ".whatIDO",
       start: "top top",
       end: "bottom top",
@@ -36,6 +63,7 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
+
   let screenLight: any, monitor: any;
   character?.children.forEach((object: any) => {
     if (object.name === "Plane004") {
@@ -60,6 +88,7 @@ export function setCharTimeline(
       screenLight = object;
     }
   });
+
   let neckBone = character?.getObjectByName("spine005");
   if (window.innerWidth > 1024) {
     if (character) {
@@ -116,23 +145,29 @@ export function setCharTimeline(
         )
         .to(character.rotation, { x: -0.04, duration: 2, delay: 1 }, 0);
     }
-  } else {
-    if (character) {
-      const tM2 = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".what-box-in",
-          start: "top 70%",
-          end: "bottom top",
-        },
-      });
-      tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
-    }
+  } else if (character) {
+    const tM2 = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".what-box-in",
+        start: "top 70%",
+        end: "bottom top",
+      },
+    });
+    tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
   }
+
+  // Match scrub timelines to scroll=0 hero pose after remount
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh();
+  });
 }
 
 export function setAllTimeline() {
+  ScrollTrigger.getById("career-line")?.kill();
+
   const careerTimeline = gsap.timeline({
     scrollTrigger: {
+      id: "career-line",
       trigger: ".career-section",
       start: "top 55%",
       end: "bottom 35%",
@@ -147,7 +182,6 @@ export function setAllTimeline() {
       { maxHeight: "100%", duration: 1, ease: "none" },
       0
     )
-
     .fromTo(
       ".career-timeline",
       { opacity: 0 },

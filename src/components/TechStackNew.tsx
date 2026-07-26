@@ -22,7 +22,7 @@ const techStack: TechItem[][] = [
     { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", url: "https://tailwindcss.com" },
   ],
   [
-    { name: "OpenAI", icon: "https://cdn.simpleicons.org/openai/412991", url: "https://openai.com" },
+    { name: "OpenAI", icon: "/icons/openai.svg", url: "https://openai.com" },
     { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", url: "https://python.org" },
     { name: "Firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg", url: "https://firebase.google.com" },
     { name: "Redux", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg", url: "https://redux.js.org" },
@@ -40,14 +40,14 @@ const techStack: TechItem[][] = [
     { name: "VS Code", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", url: "https://code.visualstudio.com" },
   ],
   [
-    { name: "LangChain", icon: "https://cdn.simpleicons.org/langchain/1C3C3C", url: "https://langchain.com" },
+    { name: "LangChain", icon: "/icons/langchain.svg", url: "https://langchain.com" },
     { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", url: "https://docker.com" },
     { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", url: "https://postgresql.org" },
     { name: "REST APIs", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg", url: "https://restfulapi.net" },
   ],
   [
-    { name: "AI Agents", icon: "https://cdn.simpleicons.org/openai/412991", url: "https://amtecz.co/" },
-    { name: "RAG", icon: "https://cdn.simpleicons.org/langchain/1C3C3C", url: "https://amtecz.co/" },
+    { name: "AI Agents", icon: "/icons/ai-agents.svg", url: "https://amtecz.co/" },
+    { name: "RAG", icon: "/icons/langchain.svg", url: "https://amtecz.co/" },
   ],
 ];
 

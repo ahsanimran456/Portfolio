@@ -135,5 +135,54 @@ export const config = {
             details: "Shipping scalable apps with React, Next.js, Node.js, Express, and MongoDB.",
             tools: ["React.js", "Next.js", "Node.js", "Express", "MongoDB", "TypeScript"]
         }
+    },
+    seo: {
+        /** Update this to your live domain after deploy (no trailing slash) */
+        siteUrl: import.meta.env.VITE_SITE_URL || "https://ahsanimran.dev",
+        siteName: "Ahsan Imran Portfolio",
+        defaultTitle: "Ahsan Imran | Founder of Amtecz | MERN Stack & AI Developer",
+        titleTemplate: "%s | Ahsan Imran",
+        defaultDescription:
+            "Ahsan Imran — Founder of Amtecz and Full-Stack (MERN) developer specializing in Next.js, React.js, OpenAI, LangChain, RAG, AI agents, and chatbots. Based in Karachi. Open to remote and freelance work.",
+        keywords: [
+            "Ahsan Imran",
+            "Amtecz",
+            "Amtecz founder",
+            "MERN stack developer",
+            "Next.js developer",
+            "React.js developer",
+            "Full stack developer Karachi",
+            "AI agents developer",
+            "LangChain developer",
+            "RAG chatbot",
+            "OpenAI integration",
+            "LLM developer Pakistan",
+            "freelance React developer",
+            "Upwork MERN developer",
+            "AI web developer"
+        ],
+        ogImage: "/images/ahsan.jpeg",
+        twitterHandle: "",
+        locale: "en_US",
+        pages: {
+            home: {
+                title: "Ahsan Imran | Founder of Amtecz | MERN Stack & AI Developer",
+                description:
+                    "Portfolio of Ahsan Imran, Founder of Amtecz. Full-Stack MERN developer building Next.js apps, AI agents, chatbots, and LLM integrations with OpenAI, LangChain, and RAG.",
+                path: "/"
+            },
+            myworks: {
+                title: "Projects & Case Work | Ahsan Imran",
+                description:
+                    "Selected projects by Ahsan Imran — Amtecz AI agency, Author Publishing Hub, Karachi Fried Chicken, custom AI chatbots, and intelligent agents.",
+                path: "/myworks"
+            },
+            play: {
+                title: "Play & Chat | Ahsan Imran",
+                description:
+                    "Interactive section of Ahsan Imran's portfolio — chat and play while exploring his work as Founder of Amtecz and MERN / AI developer.",
+                path: "/play"
+            }
+        }
     }
 };

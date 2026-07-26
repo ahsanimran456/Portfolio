@@ -40,6 +40,10 @@ const setCharacter = (
               }
             });
             resolve(gltf);
+            // Remount after /myworks can leave scroll mid-page — force hero pose
+            window.scrollTo(0, 0);
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
             setCharTimeline(character, camera);
             setAllTimeline();
             character!.getObjectByName("footR")!.position.y = 3.36;

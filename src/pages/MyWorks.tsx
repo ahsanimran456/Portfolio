@@ -12,7 +12,10 @@ const MyWorks = () => {
         <h1>
           All <span>Works</span>
         </h1>
-        <p>A collection of all my projects and creations</p>
+        <p>
+          Selected projects by Ahsan Imran — Amtecz, Author Publishing Hub, KFC
+          Karachi, AI chatbots, and intelligent agents.
+        </p>
       </div>
 
       <div className="myworks-grid">

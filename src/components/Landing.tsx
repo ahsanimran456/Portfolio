@@ -38,7 +38,7 @@ const Landing = ({ children }: PropsWithChildren) => {
               <source srcSet="/images/ahsan.webp" type="image/webp" />
               <img
                 src="/images/ahsan.jpeg"
-                alt="Ahsan Imran"
+                alt="Ahsan Imran — Founder of Amtecz, MERN Stack and AI developer"
                 loading="eager"
                 decoding="async"
               />
