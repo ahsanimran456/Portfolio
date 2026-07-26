@@ -10,4 +10,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://ahsanimran.dev/sitemap.xml
+Sitemap: https://ahsanimran.site/sitemap.xml

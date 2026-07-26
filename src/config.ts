@@ -138,7 +138,7 @@ export const config = {
     },
     seo: {
         /** Update this to your live domain after deploy (no trailing slash) */
-        siteUrl: import.meta.env.VITE_SITE_URL || "https://ahsanimran.dev",
+        siteUrl: import.meta.env.VITE_SITE_URL || "https://ahsanimran.site",
         siteName: "Ahsan Imran Portfolio",
         defaultTitle: "Ahsan Imran | Founder of Amtecz | MERN Stack & AI Developer",
         titleTemplate: "%s | Ahsan Imran",
@@ -146,6 +146,12 @@ export const config = {
             "Ahsan Imran — Founder of Amtecz and Full-Stack (MERN) developer specializing in Next.js, React.js, OpenAI, LangChain, RAG, AI agents, and chatbots. Based in Karachi. Open to remote and freelance work.",
         keywords: [
             "Ahsan Imran",
+            "Ahsan Imran developer",
+            "Ahsan Imran portfolio",
+            "Ahsan Imran Amtecz",
+            "Ahsan Imran Karachi",
+            "Ahsan Imran MERN",
+            "Ahsan Imran Next.js",
             "Amtecz",
             "Amtecz founder",
             "MERN stack developer",
